@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance Tech Portal | SIP Calculator</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f3f6fb; color: #172033;
+  }
+  .calculator {
+    max-width: 720px; margin: 20px auto; padding: 24px;
+    background: #fff; border: 1px solid #e1e8f0;
+    border-radius: 18px; box-shadow: 0 8px 28px rgba(15,40,80,.08);
+  }
+  header { text-align: center; padding-bottom: 18px; border-bottom: 1px solid #e8edf3; }
+  header h1 { margin: 0 0 8px; color: #0755b5; font-size: 27px; }
+  header p { margin: 0; color: #64748b; font-size: 14px; }
+  .field { margin: 24px 0; }
+  .field-top { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:12px; font-weight:700; }
+  .value { color:#0755b5; white-space:nowrap; }
+  input[type=range] { width:100%; accent-color:#0875df; cursor:pointer; }
+  .limits { display:flex; justify-content:space-between; color:#8290a3; font-size:12px; margin-top:5px; }
+  .results { background:#f0f6ff; border-radius:13px; padding:20px; margin-top:25px; }
+  .results h2 { color:#0755b5; font-size:19px; margin:0 0 12px; }
+  .result-row { display:flex; justify-content:space-between; gap:12px; padding:13px 0; border-bottom:1px solid #dce7f5; font-size:14px; }
+  .result-row strong { text-align:right; }
+  .total { margin-top:17px; padding:18px; border-radius:11px; background:#0755b5; color:white; text-align:center; }
+  .total span { display:block; font-size:14px; margin-bottom:8px; }
+  .total strong { font-size:28px; }
+  .bar { display:flex; height:13px; overflow:hidden; background:#dce7f5; border-radius:20px; margin-top:20px; }
+  #investedBar { background:#0875df; }
+  #returnsBar { background:#22a06b; }
+  .legend { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:10px; font-size:12px; color:#475569; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; }
+  button { width:100%; margin-top:20px; padding:13px; border:0; border-radius:8px; background:#0755b5; color:white; font-weight:bold; font-size:15px; cursor:pointer; }
+  button:hover { background:#06448f; }
+  .ad { margin-top:24px; padding:24px 16px; border-radius:14px; text-align:center; color:white; background:linear-gradient(135deg,#082d59,#0875df); }
+  .ad .eyebrow { color:#b8dcff; letter-spacing:1.5px; font-size:12px; font-weight:bold; }
+  .ad h2 { color:white; font-size:24px; margin:12px 0; }
+  .ad p { color:white; line-height:1.6; }
+  .ad a { display:inline-block; margin-top:8px; padding:12px 22px; border-radius:7px; background:white; color:#0755b5; text-decoration:none; font-weight:bold; }
+  .disclaimer { margin:18px 0 0; color:#64748b; font-size:12px; line-height:1.6; }
+  @media(max-width:480px) { body {padding:10px;} .calculator {padding:16px;} .field-top {font-size:14px;} .total strong {font-size:23px;} }
+</style>
+</head>
+<body>
+<main class="calculator">
+  <header>
+    <h1>Finance Tech Portal</h1>
+    <p>Free Online SIP Calculator</p>
+  </header>
+
+  <section class="field">
+    <div class="field-top"><label for="monthly">Monthly Investment</label><span class="value" id="monthlyValue">₹5,000</span></div>
+    <input id="monthly" type="range" min="500" max="100000" step="500" value="5000">
+    <div class="limits"><span>₹500</span><span>₹1,00,000</span></div>
+  </section>
+
+  <section class="field">
+    <div class="field-top"><label for="rate">Expected Annual Return</label><span class="value" id="rateValue">12%</span></div>
+    <input id="rate" type="range" min="1" max="30" step="0.5" value="12">
+    <div class="limits"><span>1%</span><span>30%</span></div>
+  </section>
+
+  <section class="field">
+    <div class="field-top"><label for="years">Investment Duration</label><span class="value" id="yearsValue">10 Years</span></div>
+    <input id="years" type="range" min="1" max="40" step="1" value="10">
+    <div class="limits"><span>1 Year</span><span>40 Years</span></div>
+  </section>
+
+  <section class="results" aria-live="polite">
+    <h2>Your SIP Results</h2>
+    <div class="result-row"><span>Total Invested Amount</span><strong id="invested">₹6,00,000</strong></div>
+    <div class="result-row"><span>Estimated Wealth Gained</span><strong id="gains">₹5,49,716</strong></div>
+    <div class="total"><span>Estimated Future Value</span><strong id="future">₹11,49,716</strong></div>
+    <div class="bar"><div id="investedBar"></div><div id="returnsBar"></div></div>
+    <div class="legend">
+      <span><i class="dot" style="background:#0875df"></i>Invested</span>
+      <span><i class="dot" style="background:#22a06b"></i>Estimated Returns</span>
+    </div>
+    <button type="button" id="reset">Reset Calculator</button>
+  </section>
+
+  <section class="ad">
+    <div class="eyebrow">YOUR FINANCE KNOWLEDGE HUB</div>
+    <h2>FINANCE TECH PORTAL</h2>
+    <h3>Make Smarter Financial Decisions!</h3>
+    <p>Explore SIP, mutual funds, stock market basics, personal finance and economic updates.</p>
+    <p><strong>LEARN • UNDERSTAND • GROW</strong></p>
+    <a id="visitLink" href="https://example.com/" target="_blank" rel="noopener">VISIT FINANCE TECH PORTAL</a>
+  </section>
+
+  <p class="disclaimer">Disclaimer: This calculator provides illustrative estimates only. Mutual fund returns are market-linked and are not guaranteed. The calculation assumes investments at the end of each month and a constant monthly rate equal to the annual rate divided by 12. Actual results may differ.</p>
+</main>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const monthly = $('monthly'), rate = $('rate'), years = $('years');
+  const format = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  function calculate() {
+    const p = Number(monthly.value);
+    const annualRate = Number(rate.value);
+    const months = Number(years.value) * 12;
+    const monthlyRate = annualRate / 1200;
+    const investedAmount = p * months;
+    const futureValue = monthlyRate === 0
+      ? investedAmount
+      : p * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
+    const gains = Math.max(0, futureValue - investedAmount);
+    const investedPercent = futureValue > 0 ? investedAmount / futureValue * 100 : 0;
+
+    $('monthlyValue').textContent = format(p);
+    $('rateValue').textContent = annualRate + '%';
+    $('yearsValue').textContent = years.value + ' Years';
+    $('invested').textContent = format(investedAmount);
+    $('gains').textContent = format(gains);
+    $('future').textContent = format(futureValue);
+    $('investedBar').style.width = investedPercent + '%';
+    $('returnsBar').style.width = (100 - investedPercent) + '%';
+  }
+
+  [monthly, rate, years].forEach(input => input.addEventListener('input', calculate));
+  $('reset').addEventListener('click', () => {
+    monthly.value = 5000; rate.value = 12; years.value = 10; calculate();
+  });
+
+  // Replace this URL with your actual Blogger blog address.
+  $('visitLink').href = 'https://example.com/';
+  calculate();
+})();
+</script>
+</body>
+</html>
